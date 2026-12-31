@@ -12,7 +12,6 @@ import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.Metric
 import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.QueryEngine
 import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.QueryExecutionStatus
 import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.SingleQueryMetricsInfo
-import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.athena.AthenaMetricsExtractor
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneOffset
