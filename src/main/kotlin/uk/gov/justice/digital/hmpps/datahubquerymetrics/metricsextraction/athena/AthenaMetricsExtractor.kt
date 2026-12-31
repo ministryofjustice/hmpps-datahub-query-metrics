@@ -5,7 +5,6 @@ import aws.sdk.kotlin.services.athena.batchGetQueryExecution
 import aws.sdk.kotlin.services.athena.listQueryExecutions
 import aws.sdk.kotlin.services.athena.model.QueryExecution
 import aws.sdk.kotlin.services.athena.model.QueryExecutionState
-import aws.smithy.kotlin.runtime.InternalApi
 import aws.smithy.kotlin.runtime.time.toJvmInstant
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
@@ -28,7 +27,6 @@ class AthenaMetricsExtractor(
     private val log = LoggerFactory.getLogger(this::class.java)
   }
 
-  @OptIn(InternalApi::class)
   override suspend fun extractQueryMetrics(): Collection<SingleQueryMetricsInfo> {
     val nowUtc = Instant.now()
     val startTime = nowUtc.minus(2, ChronoUnit.HOURS).truncatedTo(ChronoUnit.HOURS)

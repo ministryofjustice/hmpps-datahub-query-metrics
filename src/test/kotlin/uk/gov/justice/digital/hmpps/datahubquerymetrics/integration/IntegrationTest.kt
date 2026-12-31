@@ -54,7 +54,7 @@ class IntegrationTest {
 
     extractionJob.scheduledFunction()
 
-    val res = webTestClient.get()
+    webTestClient.get()
       .uri { uriBuilder: UriBuilder ->
         uriBuilder
           .path("/metrics")

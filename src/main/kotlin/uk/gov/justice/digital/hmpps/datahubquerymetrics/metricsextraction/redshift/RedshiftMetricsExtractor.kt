@@ -12,10 +12,13 @@ import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.Metric
 import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.QueryEngine
 import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.QueryExecutionStatus
 import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.SingleQueryMetricsInfo
+import uk.gov.justice.digital.hmpps.datahubquerymetrics.metricsextraction.athena.AthenaMetricsExtractor
+import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatterBuilder
 import java.time.temporal.ChronoField
+import java.time.temporal.ChronoUnit
 
 @Service
 class RedshiftMetricsExtractor(
@@ -47,7 +50,7 @@ class RedshiftMetricsExtractor(
         WHERE 
           qh.start_time >= date_trunc('hour', current_timestamp) - interval '2 hour'
           AND qh.start_time <  date_trunc('hour', current_timestamp) - interval '1 hour'
-          AND qh.query_text ILIKE '%CREATE EXTERNAL TABLE reports._%'
+          AND qh.query_text ILIKE '%CREATE EXTERNAL TABLE reports%._%'
           AND qh.query_text NOT ILIKE '%sys_query_history%'
         ORDER BY qh.start_time DESC;
       """.trimIndent()
@@ -105,6 +108,12 @@ class RedshiftMetricsExtractor(
       }
     }
 
+    if (metrics.isEmpty()) {
+      val nowUtc = Instant.now()
+      val startTime = nowUtc.minus(2, ChronoUnit.HOURS).truncatedTo(ChronoUnit.HOURS)
+      val endTime = nowUtc.minus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.HOURS)
+      log.info("No redshift queries found for current time period $startTime and end time $endTime")
+    }
     return metrics
   }
 }
