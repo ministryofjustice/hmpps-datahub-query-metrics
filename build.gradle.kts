@@ -3,7 +3,7 @@ plugins {
   kotlin("plugin.spring") version "2.5.0"
 }
 
-val awsVersion = "1.10.1"
+val awsVersion = "1.10.2"
 
 dependencies {
   constraints {
